@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #faf7f2;
+  font-family: 'Lato', sans-serif;
+}
+
+.rng-card {
+    background: #fff;
+    width: 380px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06), 0 24px 64px rgba(0,0,0,0.07);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Decorative top stripe */
+  .stripe {
+    height: 5px;
+    background: repeating-linear-gradient(
+      90deg,
+      #1a1a2e 0px, #1a1a2e 32px,
+      #c8a96e 32px, #c8a96e 64px
+    );
+  }
+
+  .card-body {
+    padding: 44px 40px 40px;
+  }
+
+  .eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #c8a96e;
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+
+  .title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    line-height: 1.2;
+    margin-bottom: 36px;
+  }
+
+  /* Display area */
+  .display-area {
+    border: 1.5px solid #e8e3da;
+    background: #faf7f2;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .display-area::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #c8a96e, transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .display-area.has-number::before {
+    opacity: 1;
+  }
+
+  .placeholder-text {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: #bbb;
+    text-align: center;
+    line-height: 1.8;
+    font-style: italic;
+  }
+
+  .number-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 5.5rem;
+    font-weight: 900;
+    color: #1a1a2e;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    transition: all 0.2s ease;
+  }
+
+  .number-display.pop {
+    animation: pop 0.3s ease;
+  }
+
+  @keyframes pop {
+    0%   { transform: scale(0.8); opacity: 0.4; }
+    60%  { transform: scale(1.08); }
+    100% { transform: scale(1);   opacity: 1; }
+  }
+
+  .number-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #c8a96e;
+    margin-top: 6px;
+  }
+
+  /* Range pills */
+  .range-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .range-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #999;
+    flex-shrink: 0;
+  }
+
+  .range-pill {
+    background: #1a1a2e;
+    color: #c8a96e;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  .range-divider {
+    flex: 1;
+    height: 1px;
+    background: #e8e3da;
+  }
+
+  /* Generate button */
+  .gen-btn {
+    width: 100%;
+    background: #1a1a2e;
+    color: #faf7f2;
+    border: none;
+    padding: 17px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s ease;
+  }
+
+  .gen-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #c8a96e;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .gen-btn:hover::after { transform: translateX(0); }
+  .gen-btn:hover .btn-text { color: #1a1a2e; }
+  .gen-btn:active { transform: scale(0.99); }
+
+  .btn-text {
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s ease;
+  }
+
+  /* Footer */
+  .card-footer {
+    border-top: 1px solid #f0ebe3;
+    padding: 14px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-stat {
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1a1a2e;
+  }
+
+  .stat-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #bbb;
+    margin-top: 2px;
+  }
+
+  .footer-sep {
+    width: 1px;
+    height: 28px;
+    background: #e8e3da;
+  }
